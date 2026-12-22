@@ -1,0 +1,181 @@
+{
+"skeleton": {
+	"hash": "auto",
+	"spine": "3.8.75",
+	"x": -27.75,
+	"y": 7.83,
+	"width": 57,
+	"height": 64.17,
+	"images": "",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "bone", "parent": "root", "length": 36.67, "rotation": 0, "x": 0, "y": 17 },
+	{ "name": "rubio-head", "parent": "bone", "length": 14.58, "rotation": 0, "x": 0.75, "y": 25.83 },
+	{ "name": "rubio-leg-left", "parent": "bone", "length": 7.25, "rotation": 0, "x": -5.17, "y": -7.92 },
+	{ "name": "rubio-leg-right", "parent": "bone", "length": 7.25, "rotation": 0, "x": 6.83, "y": -7.92 },
+	{ "name": "rubio-tail", "parent": "bone", "length": 9, "rotation": 0, "x": -13.17, "y": -3.52 }
+],
+"slots": [
+	{ "name": "rubio-tail", "bone": "rubio-tail", "attachment": "rubio-tail" },
+	{ "name": "rubio-leg-l", "bone": "rubio-leg-left", "attachment": "rubio-leg-l" },
+	{ "name": "rubio-leg-r", "bone": "rubio-leg-right", "attachment": "rubio-leg-r" },
+	{ "name": "rubio-torso", "bone": "bone", "attachment": "rubio-torso" },
+	{ "name": "rubio-head", "bone": "rubio-head", "attachment": "rubio-head" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"rubio-torso": { "rubio-torso": { "x": 0, "y": 9.17, "rotation": 0, "width": 49.5, "height": 36.67 } },
+			"rubio-head": { "rubio-head": { "x": 0, "y": 14.58, "rotation": 0, "width": 57, "height": 29.17 } },
+			"rubio-leg-l": { "rubio-leg-l": { "x": 0, "y": -4.54, "rotation": 0, "width": 10.83, "height": 9.08 } },
+			"rubio-leg-r": { "rubio-leg-r": { "x": 0, "y": -4.54, "rotation": 0, "width": 10.83, "height": 9.08 } },
+			"rubio-tail": { "rubio-tail": { "x": -5.17, "y": -1.19, "rotation": 0, "width": 12.83, "height": 11.92 } }
+		}
+	}
+],
+"animations": {
+	"Idle": {
+		"bones": {
+			"bone": {
+				"rotate": [
+					{ "time": 0.5, "angle": 2 },
+					{ "time": 1 },
+					{ "time": 1.5, "angle": 2 },
+					{ "time": 2 }
+				],
+				"translate": [
+					{ "time": 0.5, "y": 1.5 },
+					{ "time": 1 },
+					{ "time": 1.5, "y": 1.5 },
+					{ "time": 2 }
+				]
+			},
+			"rubio-head": {
+				"rotate": [
+					{ "time": 0.5, "angle": -3 },
+					{ "time": 1 },
+					{ "time": 1.5, "angle": -1 },
+					{ "time": 2 }
+				]
+			},
+			"rubio-tail": {
+				"rotate": [
+					{ "time": 0.5, "angle": 8 },
+					{ "time": 1 },
+					{ "time": 1.5, "angle": -5 },
+					{ "time": 2 }
+				]
+			}
+		}
+	},
+	"Walk": {
+		"bones": {
+			"bone": {
+				"translate": [
+					{ "time": 0, "y": 0 },
+					{ "time": 0.15, "y": 2.5 },
+					{ "time": 0.3, "y": 0 },
+					{ "time": 0.45, "y": 2.5 },
+					{ "time": 0.6, "y": 0 },
+					{ "time": 0.75, "y": 2.5 },
+					{ "time": 1, "y": 0 }
+				],
+				"rotate": [
+					{ "time": 0, "angle": -2 },
+					{ "time": 0.5, "angle": 2 },
+					{ "time": 1, "angle": -2 }
+				]
+			},
+			"rubio-head": {
+				"rotate": [
+					{ "time": 0, "angle": 2 },
+					{ "time": 0.5, "angle": -2 },
+					{ "time": 1, "angle": 2 }
+				]
+			},
+			"rubio-leg-left": {
+				"rotate": [
+					{ "time": 0, "angle": 25 },
+					{ "time": 0.5, "angle": -25 },
+					{ "time": 1, "angle": 25 }
+				]
+			},
+			"rubio-leg-right": {
+				"rotate": [
+					{ "time": 0, "angle": -25 },
+					{ "time": 0.5, "angle": 25 },
+					{ "time": 1, "angle": -25 }
+				]
+			},
+			"rubio-tail": {
+				"rotate": [
+					{ "time": 0, "angle": 12 },
+					{ "time": 0.25, "angle": -8 },
+					{ "time": 0.5, "angle": 12 },
+					{ "time": 0.75, "angle": -8 },
+					{ "time": 1, "angle": 12 }
+				]
+			}
+		}
+	},
+	"Jump": {
+		"bones": {
+			"bone": {
+				"translate": [
+					{ "time": 0, "y": 0 },
+					{ "time": 0.15, "y": -5 },
+					{ "time": 0.35, "y": 6 },
+					{ "time": 0.5, "y": 0 },
+					{ "time": 1, "y": 0 }
+				],
+				"rotate": [
+					{ "time": 0, "angle": 0 },
+					{ "time": 0.15, "angle": -5 },
+					{ "time": 0.35, "angle": 5 },
+					{ "time": 0.5, "angle": 0 },
+					{ "time": 1, "angle": 0 }
+				]
+			},
+			"rubio-head": {
+				"rotate": [
+					{ "time": 0, "angle": 0 },
+					{ "time": 0.15, "angle": -7 },
+					{ "time": 0.35, "angle": 7 },
+					{ "time": 0.5, "angle": 0 },
+					{ "time": 1, "angle": 0 }
+				]
+			},
+			"rubio-leg-left": {
+				"rotate": [
+					{ "time": 0, "angle": 0 },
+					{ "time": 0.15, "angle": -30 },
+					{ "time": 0.35, "angle": 15 },
+					{ "time": 0.5, "angle": 0 },
+					{ "time": 1, "angle": 0 }
+				]
+			},
+			"rubio-leg-right": {
+				"rotate": [
+					{ "time": 0, "angle": 0 },
+					{ "time": 0.15, "angle": 30 },
+					{ "time": 0.35, "angle": -15 },
+					{ "time": 0.5, "angle": 0 },
+					{ "time": 1, "angle": 0 }
+				]
+			},
+			"rubio-tail": {
+				"rotate": [
+					{ "time": 0, "angle": 0 },
+					{ "time": 0.15, "angle": 20 },
+					{ "time": 0.35, "angle": -20 },
+					{ "time": 0.5, "angle": 0 },
+					{ "time": 1, "angle": 0 }
+				]
+			}
+		}
+	}
+}
+}

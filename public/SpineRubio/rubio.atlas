@@ -1,0 +1,41 @@
+
+rubio.png
+size: 1163,688
+format: RGBA8888
+filter: Nearest,Nearest
+repeat: none
+rubio-torso
+  rotate: true
+  xy: 2, 2
+  size: 594, 440
+  orig: 594, 440
+  offset: 0, 0
+  index: -1
+rubio-head
+  rotate: true
+  xy: 444, 2
+  size: 684, 350
+  orig: 684, 350
+  offset: 0, 0
+  index: -1
+rubio-leg-l
+  rotate: true
+  xy: 796, 2
+  size: 130, 109
+  orig: 130, 109
+  offset: 0, 0
+  index: -1
+rubio-leg-r
+  rotate: true
+  xy: 907, 2
+  size: 130, 109
+  orig: 130, 109
+  offset: 0, 0
+  index: -1
+rubio-tail
+  rotate: true
+  xy: 1018, 2
+  size: 154, 143
+  orig: 154, 143
+  offset: 0, 0
+  index: -1

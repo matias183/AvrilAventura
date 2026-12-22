@@ -1,0 +1,41 @@
+
+avril2.png
+size: 1215,634
+format: RGBA8888
+filter: Nearest,Nearest
+repeat: none
+avril2-torso
+  rotate: true
+  xy: 2, 2
+  size: 630, 460
+  orig: 630, 460
+  offset: 0, 0
+  index: -1
+avril2-head
+  rotate: true
+  xy: 464, 2
+  size: 504, 397
+  orig: 504, 397
+  offset: 0, 0
+  index: -1
+avril2-leg-l
+  rotate: true
+  xy: 863, 2
+  size: 130, 109
+  orig: 130, 109
+  offset: 0, 0
+  index: -1
+avril2-leg-r
+  rotate: true
+  xy: 974, 2
+  size: 130, 109
+  orig: 130, 109
+  offset: 0, 0
+  index: -1
+avril2-tail
+  rotate: true
+  xy: 1085, 2
+  size: 189, 128
+  orig: 189, 128
+  offset: 0, 0
+  index: -1

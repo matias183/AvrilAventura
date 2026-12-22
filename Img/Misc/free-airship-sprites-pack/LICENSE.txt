@@ -1,0 +1,54 @@
+CLOUD & RAIL SAMPLER (FREE AIRSHIP, WORLD MAP AND MINE CART SPRITES)
+Asset Licence
+
+Copyright (c) 2026 Core Systems Asset Factory
+All rights reserved.
+
+
+1. WHAT YOU MAY DO
+
+   This sampler is free. You may use these sprites in an unlimited number of
+   projects, personal or commercial, including games and other products that
+   you sell, and in client work. No royalty is owed and no attribution is
+   required (though it is always welcome).
+
+   You may modify the sprites (recolour, re-cut, extend, animate them) and use
+   the results under the same terms.
+
+
+2. WHAT YOU MAY NOT DO
+
+   You may not resell, redistribute, sublicense or give away the sprites
+   themselves, in whole or in part, in original or modified form, as an asset
+   pack, template, game kit, NFT or any other product whose value is the art.
+   That includes re-uploading this free sampler. Share the link to its itch.io
+   page instead.
+
+   You may not claim authorship of the art, and you may not use it to train a
+   machine-learning model.
+
+
+3. AI DISCLOSURE
+
+   The sprites are generated with an AI pixel-art model (PixelLab) on a paid
+   plan whose terms permit commercial use of the output, then processed, gated
+   and reviewed by us. The itch.io page for this sampler carries itch's
+   Generative AI disclosure with the Code and Graphics boxes ticked.
+
+
+4. WHERE THE FILES COME FROM
+
+   Every image in this download is a byte-for-byte copy of a file in the paid
+   Cloud & Rail set its folder is named after (01 The Sky, 02 The World Map,
+   03 Mine and Rail). Those sets are sold under these same terms.
+
+
+5. NO WARRANTY
+
+   THE ASSETS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE ASSETS OR THE USE OR OTHER DEALINGS IN THE
+   ASSETS.

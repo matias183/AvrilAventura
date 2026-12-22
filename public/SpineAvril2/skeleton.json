@@ -1,0 +1,181 @@
+{
+"skeleton": {
+	"hash": "auto",
+	"spine": "3.8.75",
+	"x": -26.25,
+	"y": 7.83,
+	"width": 52.5,
+	"height": 68.92,
+	"images": "",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "bone", "parent": "root", "length": 38.33, "rotation": 0, "x": 0, "y": 17.42 },
+	{ "name": "avril2-head", "parent": "bone", "length": 16.5, "rotation": 0, "x": -0.75, "y": 26.25 },
+	{ "name": "avril2-leg-left", "parent": "bone", "length": 7.25, "rotation": 0, "x": -8.17, "y": -8.34 },
+	{ "name": "avril2-leg-right", "parent": "bone", "length": 7.25, "rotation": 0, "x": 3.83, "y": -8.34 },
+	{ "name": "avril2-tail", "parent": "bone", "length": 11, "rotation": 0, "x": 11.75, "y": -4.69 }
+],
+"slots": [
+	{ "name": "avril2-tail", "bone": "avril2-tail", "attachment": "avril2-tail" },
+	{ "name": "avril2-leg-l", "bone": "avril2-leg-left", "attachment": "avril2-leg-l" },
+	{ "name": "avril2-leg-r", "bone": "avril2-leg-right", "attachment": "avril2-leg-r" },
+	{ "name": "avril2-torso", "bone": "bone", "attachment": "avril2-torso" },
+	{ "name": "avril2-head", "bone": "avril2-head", "attachment": "avril2-head" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"avril2-torso": { "avril2-torso": { "x": 0, "y": 9.58, "rotation": 0, "width": 52.5, "height": 38.33 } },
+			"avril2-head": { "avril2-head": { "x": 0, "y": 16.54, "rotation": 0, "width": 42, "height": 33.08 } },
+			"avril2-leg-l": { "avril2-leg-l": { "x": 0, "y": -4.54, "rotation": 0, "width": 10.83, "height": 9.08 } },
+			"avril2-leg-r": { "avril2-leg-r": { "x": 0, "y": -4.54, "rotation": 0, "width": 10.83, "height": 9.08 } },
+			"avril2-tail": { "avril2-tail": { "x": 6.62, "y": -1.07, "rotation": 0, "width": 15.75, "height": 10.67 } }
+		}
+	}
+],
+"animations": {
+	"Idle": {
+		"bones": {
+			"bone": {
+				"rotate": [
+					{ "time": 0.5, "angle": 2 },
+					{ "time": 1 },
+					{ "time": 1.5, "angle": 2 },
+					{ "time": 2 }
+				],
+				"translate": [
+					{ "time": 0.5, "y": 1.5 },
+					{ "time": 1 },
+					{ "time": 1.5, "y": 1.5 },
+					{ "time": 2 }
+				]
+			},
+			"avril2-head": {
+				"rotate": [
+					{ "time": 0.5, "angle": -3 },
+					{ "time": 1 },
+					{ "time": 1.5, "angle": -1 },
+					{ "time": 2 }
+				]
+			},
+			"avril2-tail": {
+				"rotate": [
+					{ "time": 0.5, "angle": 8 },
+					{ "time": 1 },
+					{ "time": 1.5, "angle": -5 },
+					{ "time": 2 }
+				]
+			}
+		}
+	},
+	"Walk": {
+		"bones": {
+			"bone": {
+				"translate": [
+					{ "time": 0, "y": 0 },
+					{ "time": 0.15, "y": 2.5 },
+					{ "time": 0.3, "y": 0 },
+					{ "time": 0.45, "y": 2.5 },
+					{ "time": 0.6, "y": 0 },
+					{ "time": 0.75, "y": 2.5 },
+					{ "time": 1, "y": 0 }
+				],
+				"rotate": [
+					{ "time": 0, "angle": -2 },
+					{ "time": 0.5, "angle": 2 },
+					{ "time": 1, "angle": -2 }
+				]
+			},
+			"avril2-head": {
+				"rotate": [
+					{ "time": 0, "angle": 2 },
+					{ "time": 0.5, "angle": -2 },
+					{ "time": 1, "angle": 2 }
+				]
+			},
+			"avril2-leg-left": {
+				"rotate": [
+					{ "time": 0, "angle": 25 },
+					{ "time": 0.5, "angle": -25 },
+					{ "time": 1, "angle": 25 }
+				]
+			},
+			"avril2-leg-right": {
+				"rotate": [
+					{ "time": 0, "angle": -25 },
+					{ "time": 0.5, "angle": 25 },
+					{ "time": 1, "angle": -25 }
+				]
+			},
+			"avril2-tail": {
+				"rotate": [
+					{ "time": 0, "angle": 12 },
+					{ "time": 0.25, "angle": -8 },
+					{ "time": 0.5, "angle": 12 },
+					{ "time": 0.75, "angle": -8 },
+					{ "time": 1, "angle": 12 }
+				]
+			}
+		}
+	},
+	"Jump": {
+		"bones": {
+			"bone": {
+				"translate": [
+					{ "time": 0, "y": 0 },
+					{ "time": 0.15, "y": -5 },
+					{ "time": 0.35, "y": 6 },
+					{ "time": 0.5, "y": 0 },
+					{ "time": 1, "y": 0 }
+				],
+				"rotate": [
+					{ "time": 0, "angle": 0 },
+					{ "time": 0.15, "angle": -5 },
+					{ "time": 0.35, "angle": 5 },
+					{ "time": 0.5, "angle": 0 },
+					{ "time": 1, "angle": 0 }
+				]
+			},
+			"avril2-head": {
+				"rotate": [
+					{ "time": 0, "angle": 0 },
+					{ "time": 0.15, "angle": -7 },
+					{ "time": 0.35, "angle": 7 },
+					{ "time": 0.5, "angle": 0 },
+					{ "time": 1, "angle": 0 }
+				]
+			},
+			"avril2-leg-left": {
+				"rotate": [
+					{ "time": 0, "angle": 0 },
+					{ "time": 0.15, "angle": -30 },
+					{ "time": 0.35, "angle": 15 },
+					{ "time": 0.5, "angle": 0 },
+					{ "time": 1, "angle": 0 }
+				]
+			},
+			"avril2-leg-right": {
+				"rotate": [
+					{ "time": 0, "angle": 0 },
+					{ "time": 0.15, "angle": 30 },
+					{ "time": 0.35, "angle": -15 },
+					{ "time": 0.5, "angle": 0 },
+					{ "time": 1, "angle": 0 }
+				]
+			},
+			"avril2-tail": {
+				"rotate": [
+					{ "time": 0, "angle": 0 },
+					{ "time": 0.15, "angle": 20 },
+					{ "time": 0.35, "angle": -20 },
+					{ "time": 0.5, "angle": 0 },
+					{ "time": 1, "angle": 0 }
+				]
+			}
+		}
+	}
+}
+}

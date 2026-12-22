@@ -1,0 +1,6 @@
+. . . . . . . . . . .
+. . outer_SE straight_S straight_S outer_SW . . . . .
+straight_S straight_S inner_NW . . inner_NE straight_S outer_SW . outer_SE straight_S
+. . . . . . . inner_NE straight_S inner_NW .
+. . . . . . . . . . .
+. . . . . . . . . . .

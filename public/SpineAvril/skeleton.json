@@ -1,0 +1,100 @@
+{
+"skeleton": {
+	"hash": "sIsv5L0e4D7qoGd34OkFF2LAEZU",
+	"spine": "3.8.75",
+	"x": 81.39,
+	"y": -93.09,
+	"width": 48.02,
+	"height": 64.18,
+	"images": "",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "bone", "parent": "root", "length": 15.93, "rotation": 89.35, "x": 105.25, "y": -77.36 },
+	{ "name": "avril-face", "parent": "bone", "length": 9.05, "rotation": 0.65, "x": 17.55, "y": 0.38 },
+	{ "name": "avril-arm-left", "parent": "bone", "length": 8.84, "rotation": 133.16, "x": 10.77, "y": 7.72 },
+	{ "name": "avril-arm-right", "parent": "bone", "length": 10.11, "rotation": -135.07, "x": 10.59, "y": -7.66 },
+	{ "name": "avril-leg-left", "parent": "bone", "length": 8.55, "rotation": 174.58, "x": -0.94, "y": 2.8 },
+	{ "name": "avril-leg-right", "parent": "bone", "length": 8.18, "rotation": -174.27, "x": -1.23, "y": -3.36 }
+],
+"slots": [
+	{ "name": "avril-arm-left", "bone": "avril-arm-left", "attachment": "avril-arm-left" },
+	{ "name": "avril-arm-right", "bone": "avril-arm-right", "attachment": "avril-arm-right" },
+	{ "name": "avril-collar", "bone": "avril-face", "attachment": "avril-collar" },
+	{ "name": "avril-face", "bone": "avril-face", "attachment": "avril-face" },
+	{ "name": "avril-hat", "bone": "avril-face", "attachment": "avril-hat" },
+	{ "name": "avril-leg-left", "bone": "avril-leg-left", "attachment": "avril-leg-left" },
+	{ "name": "avril-leg-right", "bone": "avril-leg-right", "attachment": "avril-leg-right" },
+	{ "name": "avril-torso", "bone": "bone", "attachment": "avril-torso" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"avril-arm-left": {
+				"avril-arm-left": { "x": -9.49, "y": 1.11, "rotation": 137.49, "width": 48, "height": 64 }
+			},
+			"avril-collar": {
+				"avril-collar": { "x": -1.28, "y": -0.34, "rotation": -90, "width": 48, "height": 64 }
+			},
+			"avril-hat": {
+				"avril-hat": { "x": -1.28, "y": -0.34, "rotation": -90, "width": 48, "height": 64 }
+			},
+			"avril-face": {
+				"avril-face": { "x": -1.28, "y": -0.34, "rotation": -90, "width": 48, "height": 64 }
+			},
+			"avril-leg-left": {
+				"avril-leg-left": { "x": -17.4, "y": 1.13, "rotation": 96.07, "width": 48, "height": 64 }
+			},
+			"avril-arm-right": {
+				"avril-arm-right": { "x": -9.46, "y": -1.43, "rotation": 45.73, "width": 48, "height": 64 }
+			},
+			"avril-torso": {
+				"avril-torso": { "x": 16.28, "y": 0.03, "rotation": -89.35, "width": 48, "height": 64 }
+			},
+			"avril-leg-right": {
+				"avril-leg-right": { "x": -17.76, "y": -1.62, "rotation": 84.92, "width": 48, "height": 64 }
+			}
+		}
+	}
+],
+"animations": {
+	"Idle": {
+		"bones": {
+			"bone": {
+				"rotate": [
+					{ "time": 0.5, "angle": 3 },
+					{ "time": 1 },
+					{ "time": 1.5, "angle": 3 },
+					{ "time": 2 }
+				]
+			},
+			"avril-face": {
+				"rotate": [
+					{ "time": 0.5, "angle": -4 },
+					{ "time": 1 },
+					{ "time": 1.5, "angle": -1 },
+					{ "time": 2 }
+				]
+			},
+			"avril-arm-right": {
+				"rotate": [
+					{ "time": 0.5, "angle": -40.38 },
+					{ "time": 1 },
+					{ "time": 1.5, "angle": -37.38 },
+					{ "time": 2 }
+				]
+			},
+			"avril-arm-left": {
+				"rotate": [
+					{ "time": 0.5, "angle": 34.98 },
+					{ "time": 1 },
+					{ "time": 1.5, "angle": 37.98 },
+					{ "time": 2 }
+				]
+			}
+		}
+	}
+}
+}

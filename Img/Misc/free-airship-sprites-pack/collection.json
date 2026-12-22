@@ -1,0 +1,68 @@
+{
+  "collectionId": "cloud-and-rail-sampler",
+  "title": "Cloud & Rail Sampler",
+  "subtitle": "Free fantasy airship, world map and mine cart sprites",
+  "series": "Cloud & Rail",
+  "masterPaletteSize": 224,
+  "packs": [
+    {
+      "folder": "01_The_Sky",
+      "paidPackId": "cloud-and-rail-01-the-sky",
+      "paidPack": "Cloud & Rail 01: The Sky",
+      "vehicles": 1,
+      "grids": [
+        256
+      ],
+      "paidGrids": [
+        256,
+        128
+      ],
+      "files": 43,
+      "paidFiles": 966,
+      "paidVehicles": 12,
+      "percentVehicles": 8.3,
+      "percentFiles": 4.5,
+      "byteCopies": 40,
+      "frames": 32
+    },
+    {
+      "folder": "02_The_World_Map",
+      "paidPackId": "cloud-and-rail-02-the-world-map",
+      "paidPack": "Cloud & Rail 02: The World Map",
+      "vehicles": 2,
+      "grids": [
+        48
+      ],
+      "paidGrids": [
+        48
+      ],
+      "files": 30,
+      "paidFiles": 343,
+      "paidVehicles": 24,
+      "percentVehicles": 8.3,
+      "percentFiles": 8.7,
+      "byteCopies": 28,
+      "frames": 24
+    },
+    {
+      "folder": "03_Mine_And_Rail",
+      "paidPackId": "cloud-and-rail-03-mine-and-rail",
+      "paidPack": "Cloud & Rail 03: Mine and Rail",
+      "vehicles": 1,
+      "grids": [
+        200
+      ],
+      "paidGrids": [
+        200,
+        100
+      ],
+      "files": 37,
+      "paidFiles": 550,
+      "paidVehicles": 8,
+      "percentVehicles": 12.5,
+      "percentFiles": 6.7,
+      "byteCopies": 34,
+      "frames": 28
+    }
+  ]
+}
