@@ -3,3 +3,6 @@ dist/
 .env
 .env.*
 atlas-credentials.env
+android/app/build/
+android/.gradle/
+android/build/

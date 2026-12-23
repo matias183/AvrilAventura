@@ -7,4 +7,7 @@ export default defineConfig({
       "/api": "http://127.0.0.1:3001",
     },
   },
+  build: {
+    assetsInlineLimit: 0, // Don't inline images as data URIs
+  },
 });

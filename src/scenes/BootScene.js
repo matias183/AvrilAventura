@@ -12,6 +12,10 @@ import shorebreakFoam from "../../Img/Misc/shorebreak-v1.0/Shorebreak/sheets/foa
 import shorebreakWash from "../../Img/Misc/shorebreak-v1.0/Shorebreak/sheets/wash.png";
 import shorebreakWetSand from "../../Img/Misc/shorebreak-v1.0/Shorebreak/sheets/wet-sand.png";
 import shorebreakBase from "../../Img/Misc/shorebreak-v1.0/Shorebreak/example/base.png";
+import menuMusic from "../../Img/Musica/menu-juego-convertido.mp3";
+import victoryMusic from "../../Img/Musica/final-convertido.mp3";
+import jumpSound from "../../Img/Musica/salto-convertido.mp3";
+import surfaceSound from "../../Img/Musica/salida-agua-convertido.mp3";
 
 const OCEAN_CREATURE_SHEET_ASSETS = Object.entries(
   import.meta.glob("../../Img/Misc/*Sprite Sheet*.png", {
@@ -138,20 +142,61 @@ export default class BootScene extends Phaser.Scene {
         frameHeight: CREATURE_FRAME_SIZE,
       });
     });
+    this.load.audio("menu-music", menuMusic);
+    this.load.audio("victory-music", victoryMusic);
+    this.load.audio("jump-sound", jumpSound);
+    this.load.audio("surface-sound", surfaceSound);
   }
 
   init(data) {
     this.selectedMode = data ? data.mode : null;
+    this.lastData = data;
   }
 
   create() {
+    // Volúmenes persistentes (0 a 1), guardados entre sesiones
+    this.musicVolume = this.loadVolume("avril-music-volume", 0.5);
+    this.sfxVolume = this.loadVolume("avril-sfx-volume", 1);
+
     if (!this.selectedMode) {
       this.showVictorySky(-20);
       this.showModeMenu();
+      this.playMusic("victory-music");
       return;
     }
 
     this.startGame(this.selectedMode);
+  }
+
+  loadVolume(key, fallback) {
+    const stored = window.localStorage.getItem(key);
+    const value = stored === null ? fallback : Number(stored);
+    return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : fallback;
+  }
+
+  saveVolume(key, value) {
+    try {
+      window.localStorage.setItem(key, String(value));
+    } catch {
+      // localStorage puede no estar disponible; ignorar
+    }
+  }
+
+  // Reproduce la pista indicada en loop. Si ya suena la misma, no hace nada.
+  playMusic(key) {
+    if (this.currentMusicKey === key) {
+      if (this.currentMusic) {
+        this.currentMusic.setVolume(0.5 * this.musicVolume);
+      }
+      return;
+    }
+    this.currentMusicKey = key;
+    this.sound.stopAll();
+    this.currentMusic = this.sound.add(key, {
+      loop: true,
+      volume: 0.5 * this.musicVolume,
+    });
+    this.currentMusic.play();
   }
 
   showModeMenu() {
@@ -160,12 +205,15 @@ export default class BootScene extends Phaser.Scene {
 
     this.createMenuBubbles(width, height);
 
+    // El título se escala para que nunca desborde el ancho disponible
+    const titleFontSize = Math.min(44, Math.floor((width * 0.88) / 9.8));
+
     // Título con sombra y balanceo suave
     const title = this.add
       .text(width / 2, height * 0.26, "La Aventura de Avril", {
         color: "#eafcff",
         fontFamily: "Arial, sans-serif",
-        fontSize: "44px",
+        fontSize: `${titleFontSize}px`,
         fontStyle: "bold",
         stroke: "#0a3550",
         strokeThickness: 8,
@@ -199,6 +247,7 @@ export default class BootScene extends Phaser.Scene {
       "Aventura",
       "Llegá a los 2000 m",
       () => this.scene.restart({ mode: "adventure" }),
+      width,
     );
     this.addModeButton(
       width / 2,
@@ -206,10 +255,223 @@ export default class BootScene extends Phaser.Scene {
       "Infinito",
       "Subí todo lo que puedas",
       () => this.scene.restart({ mode: "endless" }),
+      width,
     );
 
     // Peces decorativos nadando de a un lado a otro
     this.createMenuFish(width, height);
+
+    // Engranaje de ajustes (arriba a la derecha)
+    this.createSettingsButton(width, height);
+  }
+
+  // Engranaje para abrir el panel de ajustes de volumen
+  createSettingsButton(width, height) {
+    const x = width - 44;
+    const y = 44;
+
+    const gear = this.add.graphics().setDepth(10);
+    gear.fillStyle(0x0e3a5c, 0.92);
+    gear.fillCircle(0, 0, 26);
+    gear.lineStyle(3, 0x55d6be, 0.9);
+    gear.strokeCircle(0, 0, 26);
+    // Dientes del engranaje
+    for (let i = 0; i < 8; i++) {
+      const angle = (i / 8) * Math.PI * 2;
+      gear.fillStyle(0x55d6be, 0.9);
+      gear.fillRect(
+        Math.cos(angle) * 24 - 4,
+        Math.sin(angle) * 24 - 4,
+        8,
+        8,
+      );
+    }
+    // Centro
+    gear.fillStyle(0x1d5f8a, 1);
+    gear.fillCircle(0, 0, 10);
+    gear.setPosition(x, y);
+
+    const hitArea = this.add
+      .rectangle(x, y, 64, 64, 0xffffff, 0)
+      .setDepth(11)
+      .setInteractive({ useHandCursor: true });
+
+    this.tweens.add({
+      targets: gear,
+      angle: 360,
+      duration: 12000,
+      repeat: -1,
+    });
+
+    hitArea.on("pointerdown", () => this.showSettingsPanel());
+  }
+
+  // Panel de ajustes con sliders de volumen de música y efectos
+  showSettingsPanel() {
+    if (this.settingsPanel) return;
+
+    const width = this.scale.width;
+    const height = this.scale.height;
+    const panelWidth = Math.min(340, width * 0.9);
+    const panelHeight = 300;
+    const panelX = width / 2;
+    const panelY = height / 2;
+
+    const container = this.add.container(0, 0).setDepth(100);
+    this.settingsPanel = container;
+
+    // Fondo oscurecido (cierra al tocar fuera)
+    const overlay = this.add
+      .rectangle(width / 2, height / 2, width, height, 0x071a2b, 0.7)
+      .setInteractive();
+    overlay.on("pointerdown", () => this.hideSettingsPanel());
+    container.add(overlay);
+
+    // Panel
+    const panel = this.add
+      .rectangle(panelX, panelY, panelWidth, panelHeight, 0x0e3a5c, 0.97)
+      .setStrokeStyle(3, 0x55d6be, 0.9);
+    panel.setInteractive(); // bloquea clics a través del panel
+    container.add(panel);
+
+    container.add(
+      this.add
+        .text(panelX, panelY - panelHeight / 2 + 36, "Ajustes", {
+          color: "#eafcff",
+          fontFamily: "Arial, sans-serif",
+          fontSize: "28px",
+          fontStyle: "bold",
+          stroke: "#0a3550",
+          strokeThickness: 5,
+        })
+        .setOrigin(0.5),
+    );
+
+    const sliderWidth = panelWidth - 80;
+
+    const musicLabel = this.add
+      .text(panelX - sliderWidth / 2, panelY - 60, "Música", {
+        color: "#9fd8e8",
+        fontFamily: "Arial, sans-serif",
+        fontSize: "18px",
+        fontStyle: "bold",
+      })
+      .setOrigin(0, 0.5);
+    container.add(musicLabel);
+    container.add(
+      this.createVolumeSlider(
+        panelX,
+        panelY - 25,
+        sliderWidth,
+        this.musicVolume,
+        (value) => {
+          this.musicVolume = value;
+          this.saveVolume("avril-music-volume", value);
+          if (this.currentMusic) {
+            this.currentMusic.setVolume(0.5 * value);
+          }
+        },
+      ),
+    );
+
+    const sfxLabel = this.add
+      .text(panelX - sliderWidth / 2, panelY + 30, "Efectos", {
+        color: "#9fd8e8",
+        fontFamily: "Arial, sans-serif",
+        fontSize: "18px",
+        fontStyle: "bold",
+      })
+      .setOrigin(0, 0.5);
+    container.add(sfxLabel);
+    container.add(
+      this.createVolumeSlider(
+        panelX,
+        panelY + 65,
+        sliderWidth,
+        this.sfxVolume,
+        (value) => {
+          this.sfxVolume = value;
+          this.saveVolume("avril-sfx-volume", value);
+        },
+      ),
+    );
+
+    // Botón cerrar
+    const closeBtn = this.add
+      .rectangle(panelX, panelY + panelHeight / 2 - 40, 140, 48, 0x55d6be, 1)
+      .setStrokeStyle(2, 0x0a3550, 0.8)
+      .setInteractive({ useHandCursor: true });
+    container.add(closeBtn);
+    container.add(
+      this.add
+        .text(panelX, panelY + panelHeight / 2 - 40, "Cerrar", {
+          color: "#071a2b",
+          fontFamily: "Arial, sans-serif",
+          fontSize: "18px",
+          fontStyle: "bold",
+        })
+        .setOrigin(0.5),
+    );
+    closeBtn.on("pointerdown", () => this.hideSettingsPanel());
+  }
+
+  // Slider de volumen simple: barra + círculo arrastrable
+  createVolumeSlider(centerX, centerY, sliderWidth, initialValue, onChange) {
+    const slider = this.add.container(centerX, centerY);
+    const trackHeight = 14;
+    const knobRadius = 16;
+
+    // Pista de fondo (barra redondeada simulada con dos capas)
+    const track = this.add
+      .rectangle(0, 0, sliderWidth, trackHeight, 0x1d5f8a, 1)
+      .setStrokeStyle(2, 0x0a3550, 0.6);
+    const trackInner = this.add.rectangle(0, 0, sliderWidth - 4, trackHeight - 4, 0x1d5f8a, 1);
+
+    // Relleno verde (se estira según el valor)
+    const fill = this.add.rectangle(0, 0, 0.01, trackHeight - 4, 0x55d6be, 1);
+
+    // Perilla (círculo con borde)
+    const knob = this.add.circle(0, 0, knobRadius, 0xeafcff, 1);
+    knob.setStrokeStyle(3, 0x55d6be, 1);
+
+    slider.add([track, trackInner, fill, knob]);
+
+    const updateVisual = (value) => {
+      const fillWidth = Math.max(0.01, value * sliderWidth);
+      // El relleno crece desde la izquierda: origen a la izquierda
+      fill.setOrigin(0, 0.5);
+      fill.x = -sliderWidth / 2;
+      fill.width = fillWidth;
+      knob.x = -sliderWidth / 2 + value * sliderWidth;
+    };
+    updateVisual(initialValue);
+
+    // Zona de toque más ancha que la barra para facilitar el arrastre
+    const hitZone = this.add
+      .rectangle(0, 0, sliderWidth + 40, 56, 0xffffff, 0)
+      .setInteractive({ draggable: true, useHandCursor: true });
+    slider.add(hitZone);
+
+    const setFromPointer = (pointerX) => {
+      const localX = pointerX - centerX;
+      const value = Math.min(1, Math.max(0, (localX + sliderWidth / 2) / sliderWidth));
+      updateVisual(value);
+      onChange(value);
+    };
+
+    hitZone.on("pointerdown", (pointer) => setFromPointer(pointer.x));
+    hitZone.on("pointermove", (pointer) => {
+      if (pointer.isDown) setFromPointer(pointer.x);
+    });
+
+    return slider;
+  }
+
+  hideSettingsPanel() {
+    if (this.settingsPanel) {
+      this.settingsPanel.destroy();
+      this.settingsPanel = null;
+    }
   }
 
   // Burbujas que suben suavemente por toda la pantalla
@@ -327,20 +589,24 @@ export default class BootScene extends Phaser.Scene {
     });
   }
 
-  addModeButton(x, y, title, subtitle, onClick) {
+  addModeButton(x, y, title, subtitle, onClick, screenWidth = this.scale.width) {
+    // El botón se adapta al ancho de la pantalla (máx. 330 px de diseño)
+    const buttonWidth = Math.min(330, Math.floor(screenWidth * 0.86));
+    const buttonHeight = 112;
+
     // Resplandor detrás del botón
     const glow = this.add
-      .ellipse(x, y + 6, 350, 120, 0x55d6be, 0.18)
+      .ellipse(x, y + 6, buttonWidth + 20, buttonHeight + 8, 0x55d6be, 0.18)
       .setDepth(3);
 
     // Fondo del botón con gradiente simulado (dos capas)
     const button = this.add
-      .rectangle(x, y, 330, 112, 0x0e3a5c, 0.92)
+      .rectangle(x, y, buttonWidth, buttonHeight, 0x0e3a5c, 0.92)
       .setStrokeStyle(3, 0x55d6be, 0.9)
       .setDepth(4)
       .setInteractive({ useHandCursor: true });
     const highlight = this.add
-      .rectangle(x, y - 26, 322, 52, 0x1d5f8a, 0.55)
+      .rectangle(x, y - 26, buttonWidth - 8, 52, 0x1d5f8a, 0.55)
       .setDepth(4);
 
     const titleText = this.add
@@ -413,7 +679,7 @@ export default class BootScene extends Phaser.Scene {
     this.difficultyLimit = mode === "adventure" ? this.adventureGoal : 1500;
     this.baseBounceSpeed = 760;
     this.maxBounceSpeed = 880;
-
+    this.playMusic("menu-music");
     this.physics.world.setBounds(0, -100000, width, 200000);
     this.cameras.main.setBounds(0, -100000, width, 200000);
     this.cameras.main.setScroll(0, 0);
@@ -767,6 +1033,15 @@ export default class BootScene extends Phaser.Scene {
     if (this.avrilSpine) {
       this.avrilSpine.setAnimation(0, "Jump", false);
     }
+    this.playSound("jump-sound");
+  }
+
+  // Reproduce un efecto de sonido si está cargado y el volumen de efectos
+  // no está en cero.
+  playSound(key) {
+    if (this.cache.audio.exists(key) && this.sfxVolume > 0) {
+      this.sound.play(key, { volume: 0.7 * this.sfxVolume });
+    }
   }
 
   showGameOver() {
@@ -848,6 +1123,7 @@ export default class BootScene extends Phaser.Scene {
     this.player.body.setVelocity(0, 0);
     this.player.body.enable = false;
     this.avrilSpine.setAnimation(0, "Jump", false);
+    this.playSound("surface-sound");
     for (const platform of this.platforms.getChildren().slice()) {
       const visual = platform.visual;
       this.platforms.remove(platform, true, true);
@@ -1086,6 +1362,7 @@ export default class BootScene extends Phaser.Scene {
     const centerX = this.scale.width / 2;
     const centerY = this.gameHeight / 2;
     const scale = this.playerScale;
+    this.playMusic("victory-music");
 
     // Oscurecer el fondo suavemente
     const overlay = this.add
